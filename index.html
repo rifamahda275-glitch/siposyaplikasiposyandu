@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#287653">
+  <title>SIPOSY — Informasi Posyandu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">✚</span><span>SIPOSY<small>Informasi Posyandu</small></span></a>
+    <nav><a href="#pengumuman">Pengumuman</a><a href="#jadwal">Jadwal</a><a href="#tentang">Tentang</a></nav>
+    <button id="adminOpen" class="btn btn-outline">Login Kader</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">LAYANAN INFORMASI POSYANDU</span>
+        <h1>Sehat Ibu,<br><em>Sehat Anak,</em><br>Sehat Bersama.</h1>
+        <p>Dapatkan informasi pengumuman, jadwal kegiatan, dan layanan Posyandu di lingkungan Anda dalam satu tempat.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#jadwal">Lihat Jadwal</a><a class="text-link" href="#pengumuman">Baca pengumuman →</a></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-circle"></div>
+        <div class="art-card"><span>🌿</span><b>Posyandu aktif</b><small>Informasi untuk keluarga sehat</small></div>
+        <div class="art-emoji">👩‍🍼</div>
+        <div class="art-leaf">✿</div>
+      </div>
+    </section>
+
+    <section class="quick-grid" aria-label="Informasi layanan">
+      <article><span>📅</span><div><b>Jadwal kegiatan</b><small>Waktu dan lokasi Posyandu</small></div></article>
+      <article><span>📢</span><div><b>Pengumuman</b><small>Informasi terbaru dari kader</small></div></article>
+      <article><span>🧸</span><div><b>Ibu dan anak</b><small>Dukung tumbuh kembang anak</small></div></article>
+    </section>
+
+    <section id="pengumuman" class="content-section">
+      <div class="section-heading"><div><span class="eyebrow">KABAR TERBARU</span><h2>Pengumuman</h2><p>Informasi penting dari kader Posyandu.</p></div><span class="section-mark">01 / INFO</span></div>
+      <div id="announcementList" class="announcement-grid"><div class="loading">Memuat pengumuman…</div></div>
+    </section>
+
+    <section id="jadwal" class="content-section schedule-section">
+      <div class="section-heading"><div><span class="eyebrow">CATAT TANGGALNYA</span><h2>Jadwal Posyandu</h2><p>Rencanakan kunjungan Anda sesuai jadwal kegiatan.</p></div><span class="section-mark">02 / AGENDA</span></div>
+      <div id="scheduleList" class="schedule-list"><div class="loading">Memuat jadwal…</div></div>
+    </section>
+
+    <section id="tentang" class="about">
+      <div class="about-icon">✚</div><div><span class="eyebrow">TENTANG SIPOSY</span><h2>Informasi Posyandu lebih mudah dijangkau.</h2><p>SIPOSY membantu masyarakat memperoleh pengumuman dan jadwal kegiatan Posyandu. Untuk pertanyaan lebih lanjut, silakan hubungi kader Posyandu setempat.</p></div>
+    </section>
+  </main>
+
+  <footer><b>SIPOSY</b><span>© <span id="year"></span> Sistem Informasi Posyandu</span><span>Sehat bersama, tumbuh bersama.</span></footer>
+
+  <dialog id="adminDialog">
+    <div class="dialog-head"><div><span class="eyebrow">AREA KADER</span><h2 id="dialogTitle">Login Kader</h2></div><button class="icon-btn" id="closeDialog" aria-label="Tutup">✕</button></div>
+    <form id="loginForm" class="form-stack">
+      <label>Email kader<input id="email" type="email" autocomplete="username" required placeholder="nama@email.com"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan password"></label>
+      <button class="btn btn-primary" type="submit">Masuk</button><p id="authMessage" class="form-message"></p>
+    </form>
+    <div id="adminPanel" hidden>
+      <div class="admin-toolbar"><p id="signedInAs"></p><button id="logoutBtn" class="btn btn-outline btn-small">Keluar</button></div>
+      <div class="admin-tabs"><button class="tab active" data-tab="announcementForm">Tambah pengumuman</button><button class="tab" data-tab="scheduleForm">Tambah jadwal</button></div>
+      <form id="announcementForm" class="form-stack admin-form">
+        <label>Judul pengumuman<input id="aTitle" maxlength="100" required placeholder="Contoh: Posyandu Balita Bulan Ini"></label>
+        <label>Kategori<select id="aCategory"><option>Informasi umum</option><option>Imunisasi</option><option>Kesehatan ibu dan anak</option><option>Gizi dan vitamin</option><option>Kegiatan</option></select></label>
+        <label>Tanggal publikasi<input id="aDate" type="date" required></label>
+        <label>Isi pengumuman<textarea id="aBody" rows="4" maxlength="2000" required placeholder="Tuliskan informasi dengan jelas…"></textarea></label>
+        <button class="btn btn-primary" type="submit">Publikasikan pengumuman</button><p class="form-message" id="aMessage"></p>
+      </form>
+      <section class="manage-section"><h3>Kelola pengumuman</h3><div id="adminAnnouncementList" class="manage-list"><p class="admin-note">Memuat data…</p></div></section>
+      <form id="scheduleForm" class="form-stack admin-form" hidden>
+        <label>Nama kegiatan<input id="sTitle" maxlength="100" required placeholder="Contoh: Penimbangan balita"></label>
+        <label>Tanggal<input id="sDate" type="date" required></label>
+        <div class="two-fields"><label>Waktu<input id="sTime" type="time" required></label><label>Lokasi<input id="sLocation" maxlength="120" required placeholder="Balai RW 02"></label></div>
+        <label>Catatan (opsional)<textarea id="sNote" rows="3" maxlength="500" placeholder="Misalnya: membawa buku KIA"></textarea></label>
+        <button class="btn btn-primary" type="submit">Simpan jadwal</button><p class="form-message" id="sMessage"></p>
+      </form>
+      <section class="manage-section"><h3>Kelola jadwal</h3><div id="adminScheduleList" class="manage-list"><p class="admin-note">Memuat data…</p></div></section>
+      <p class="admin-note">Gunakan tombol Edit untuk memperbarui informasi atau Hapus untuk menghapusnya dari halaman masyarakat.</p>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
